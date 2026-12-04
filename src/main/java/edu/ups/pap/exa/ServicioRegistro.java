@@ -1,8 +1,10 @@
 package edu.ups.pap.exa;
 
 public final class ServicioRegistro implements Registro {
+    private Registro registro;
+
     public ServicioRegistro(Registro registro) {
-        // TODO
+        this.registro = registro;
     }
 
     public void suscribir(OyenteRegistro oyente) {

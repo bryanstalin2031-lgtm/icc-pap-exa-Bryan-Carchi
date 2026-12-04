@@ -5,16 +5,16 @@ import java.util.List;
 import java.util.Objects;
 
 public final class RegistroAuditoria implements Registro {
-    // private final Registro siguiente;
-    // private final List<Intento> intentos = new ArrayList<>();
+    private final Registro siguiente;
+    private final List<Intento> intentos = new ArrayList<>();
 
     public RegistroAuditoria(Registro siguiente) {
-        // TODO: this.siguiente = Objects.requireNonNull(siguiente);
+       this.siguiente = siguiente;
     }
 
     @Override
     public boolean registrar(Solicitud solicitud) {
-        // TODO
+        boolean aceptar = siguiente.registrar(solicitud);
         return false;
     }
 

@@ -1,10 +1,10 @@
 package edu.ups.pap.exa;
 
 public final class RegistroCorreo implements Registro {
-    // private final Registro siguiente;
+    private final Registro siguiente;
 
     public RegistroCorreo(Registro siguiente) {
-        // TODO
+        this.siguiente = siguiente;
     }
 
     /**
