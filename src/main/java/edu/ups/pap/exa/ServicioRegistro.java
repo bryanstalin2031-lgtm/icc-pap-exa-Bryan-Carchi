@@ -8,7 +8,7 @@ public final class ServicioRegistro implements Registro {
     }
 
     public void suscribir(OyenteRegistro oyente) {
-        // TODO
+        
     }
 
     public void desuscribir(OyenteRegistro oyente) {

@@ -9,17 +9,18 @@ public final class RegistroAuditoria implements Registro {
     private final List<Intento> intentos = new ArrayList<>();
 
     public RegistroAuditoria(Registro siguiente) {
-       this.siguiente = siguiente;
+        this.siguiente = siguiente;
     }
 
     @Override
     public boolean registrar(Solicitud solicitud) {
         boolean aceptar = siguiente.registrar(solicitud);
-        return false;
+        String codigo = solicitud == null ? null : solicitud.codigo();
+        intentos.add(new Intento(codigo, aceptar));
+        return aceptar;
     }
 
     public List<Intento> historial() {
-        // TODO: return List.copyOf(intentos);
-        return null;
+        return List.copyOf(intentos);
     }
 }

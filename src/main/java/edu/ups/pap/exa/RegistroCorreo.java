@@ -1,7 +1,11 @@
 package edu.ups.pap.exa;
 
+import java.util.regex.Pattern;
+
 public final class RegistroCorreo implements Registro {
     private final Registro siguiente;
+
+    Pattern p = Pattern.compile("([A-Za-z0-9]+);([.-_]+");
 
     public RegistroCorreo(Registro siguiente) {
         this.siguiente = siguiente;
