@@ -1,11 +1,12 @@
 package edu.ups.pap.exa;
 
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public final class RegistroCorreo implements Registro {
     private final Registro siguiente;
 
-    Pattern p = Pattern.compile("([A-Za-z0-9]+);([.-_]+");
+    private static final Pattern p = Pattern.compile("?<local>[A-Za-z0-9](?:[A-Za-z0-9.-_]*[A-za-z0-9]?)@?<dominio>(est.upe.edu.ec)");
 
     public RegistroCorreo(Registro siguiente) {
         this.siguiente = siguiente;
@@ -21,7 +22,14 @@ public final class RegistroCorreo implements Registro {
      */
     @Override
     public boolean registrar(Solicitud solicitud) {
-        // TODO
-        return false;
+        if(solicitud == null || solicitud.correo() ==null){
+            return false;
+        }
+        Matcher m = p.matcher(solicitud.correo());
+        if(!m.matches()){
+            return false;
+        }
+        String dominio = m.group("dominio");
+        return true;
     }
 }
